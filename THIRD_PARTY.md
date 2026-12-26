@@ -6,7 +6,7 @@ kéo bản mới của nguồn. Muốn cập nhật thì làm theo mục cuối,
 
 | Skill | Nguồn | Commit | Giấy phép |
 | --- | --- | --- | --- |
-| `laravel-best-practices` | [laravel/boost](https://github.com/laravel/boost) `.ai/laravel/skill/laravel-best-practices` (v2.10.2 + 1 commit) | `918abe9a5b5816f5331379281bd860d7fc2f0e10` (2026-10-05) | MIT |
+| `laravel-best-practices` | [laravel/boost](https://github.com/laravel/boost) `.ai/laravel/skill/laravel-best-practices` (v2.10.2 + 1 commit) | `3085c83c34016723b1e4a520bdc4b8cad9e0730c` (2026-12-25) | MIT |
 | `laravel-testing-best-practices` | [laravel/boost](https://github.com/laravel/boost) `.ai/laravel/skill/testing-best-practices` | như trên | MIT |
 | `laravel-infer-conventions` | [laravel/boost](https://github.com/laravel/boost) `.ai/boost/skill/infer-conventions` | như trên | MIT |
 
