@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "skill": "laravel-best-practices",
+      "repo": "laravel/boost",
+      "path": ".ai/laravel/skill/laravel-best-practices",
+      "commit": "3085c83c34016723b1e4a520bdc4b8cad9e0730c",
+      "kind": "copy"
+    },
+    {
+      "skill": "laravel-testing-best-practices",
+      "repo": "laravel/boost",
+      "path": ".ai/laravel/skill/testing-best-practices",
+      "commit": "3085c83c34016723b1e4a520bdc4b8cad9e0730c",
+      "kind": "copy"
+    },
+    {
+      "skill": "laravel-infer-conventions",
+      "repo": "laravel/boost",
+      "path": ".ai/boost/skill/infer-conventions",
+      "commit": "3085c83c34016723b1e4a520bdc4b8cad9e0730c",
+      "kind": "copy"
+    }
+  ]
+}

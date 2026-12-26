@@ -34,6 +34,8 @@ const COND = new Map([
   ['$browserPlugin', false],
   ["$pest && $assist->hasPackage('pestphp/pest-plugin-browser')", false],
   ["$assist->hasPackage('laravel/dusk')", false],
+  // Dự án nào cũng dùng bản này: giữ câu, còn điều kiện thì viết thành chữ ở patch "testing: tests/Feature…".
+  ["$assist->hasDirectory('tests/Feature')", true],
 ]);
 const ECHO = new Map([
   ["$pest ? 'Laravel and Pest API syntax' : 'Laravel API syntax'", 'Laravel API syntax'],
@@ -171,8 +173,8 @@ copyBoostSkill(path.join(boost, 'laravel/skill/laravel-best-practices'), path.jo
   'SKILL.md': (s) => {
     s = patch(
       s,
-      'For exact API syntax, verify with `search-docs`.\n\n## Consistency First',
-      `For exact API syntax, verify with \`search-docs\`.\n\n${VERSION_NOTE}\n## Consistency First`,
+      'For exact API syntax, verify with `search-docs`.\n\n## Consistency first',
+      `For exact API syntax, verify with \`search-docs\`.\n\n${VERSION_NOTE}\n## Consistency first`,
       'best-practices: ghi chú phiên bản',
     );
     return patch(s, 'the `testing-best-practices` skill', 'the `laravel-testing-best-practices` skill', 'best-practices: tên skill test');
@@ -198,6 +200,8 @@ copyBoostSkill(path.join(boost, 'laravel/skill/testing-best-practices'), path.jo
       `This copy is written for PHPUnit. Follow the corresponding guidance in each rule.\n\n${TESTING_NOTE}`,
       'testing: ghi chú',
     );
+    s = patch(s, '- Write a feature test first.', '- When the project has a `tests/Feature` directory, write a feature test first.', 'testing: tests/Feature (test trước)');
+    s = patch(s, '- Write a feature test for every', '- When the project has a `tests/Feature` directory, write a feature test for every', 'testing: tests/Feature (mọi hành vi)');
     // Nhánh "không có Dusk" của template nói thay cho MỌI dự án dùng bản chép này → đổi thành điều kiện.
     return patch(
       s,
@@ -247,8 +251,8 @@ copyBoostSkill(path.join(boost, 'boost/skill/infer-conventions'), path.join(lara
     );
     return patch(
       s,
-      'You are documenting reality, not improving it.\n\n## Ground Rules (read before you start)',
-      `You are documenting reality, not improving it.\n\n${INFER_NOTE}\n## Ground Rules (read before you start)`,
+      'You are documenting reality, not improving it.\n\n## Ground rules (read before you start)',
+      `You are documenting reality, not improving it.\n\n${INFER_NOTE}\n## Ground rules (read before you start)`,
       'infer: ghi chú không có Boost',
     );
   },

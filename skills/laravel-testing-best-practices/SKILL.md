@@ -6,7 +6,7 @@ metadata:
   author: laravel
 ---
 
-# Testing Best Practices
+# Testing best practices
 
 This skill provides rules for designing Laravel tests. Each rule file explains what to do and why. Use `search-docs` for Laravel API syntax. Fetch the PHPUnit documentation at `https://phpunit.de/documentation.html` for PHPUnit API syntax.
 
@@ -21,7 +21,7 @@ This copy is written for PHPUnit. Follow the corresponding guidance in each rule
 - Find the database that the tests use before you choose a database trait. Read `phpunit.xml`, `.env.testing`, and the traits and `setUp()` guards of the existing tests. `RefreshDatabase`, `LazilyRefreshDatabase`, and `DatabaseMigrations` run `migrate:fresh`, which drops every table in that database. If the migrations alone cannot rebuild the schema (for example, the schema starts from an SQL dump), or the connection is not a disposable test database, use the trait of the existing tests (commonly `DatabaseTransactions`) and do not add a refreshing trait.
 - `Exceptions::fake()`, `WithCachedConfig`, and `WithCachedRoutes` do not exist on Laravel 10 (checked against v10.48.22). Skip the items that need them.
 
-## Consistency First
+## Consistency first
 
 Read nearby tests before you choose syntax and organization.
 
@@ -29,7 +29,7 @@ A pattern repeated throughout the project is a convention, and project conventio
 
 These rules govern the tests you write now. An existing test that follows a project convention is not defective merely because it conflicts with this skill. Do not delete or rewrite it. If the convention has drawbacks, explain them and let the user decide.
 
-## What to Test
+## What to test
 
 Read this section before you write a test.
 
@@ -38,11 +38,11 @@ Read this section before you write a test.
 - Exercise declarations through behavior instead of repeating their text.
 - Leave framework behavior to framework tests. Testing project configuration is not testing the framework. A constrained relationship, cast, scope, or validation rule belongs to this project.
 - Keep every test that can detect a distinct defect. When two tests detect the same defect, trim the higher-layer test to one case and report the duplication. Do not delete an existing test.
-- Write a feature test first. Write a unit test only for logic that does not use the framework.
-- Write a feature test for every behavior reachable through a request. Real-browser tests require `laravel/dusk` and a browser download. If `composer.json` does not have `laravel/dusk`, mention the package only if the user asks for a real-browser test.
+- When the project has a `tests/Feature` directory, write a feature test first. Write a unit test only for logic that does not use the framework.
+- When the project has a `tests/Feature` directory, write a feature test for every behavior reachable through a request. Real-browser tests require `laravel/dusk` and a browser download. If `composer.json` does not have `laravel/dusk`, mention the package only if the user asks for a real-browser test.
 - Use the test tools that the project installs. Add a new test dependency, plugin, or browser only after the user asks for it.
 
-## How to Apply
+## How to apply
 
 1. Read the code under test. Read the tests in the same directory. Identify every decision in the code.
 2. Select every applicable branch in the rule index. Read every selected rule file.
@@ -50,11 +50,11 @@ Read this section before you write a test.
 4. Write the tests. Run the smallest set of tests that covers the change. The tests must pass.
 5. Check every applicable item in `rules/review.md` and every selected rule file. Resolve every mismatch before completion.
 
-## Rule Index
+## Rule index
 
 Most changes need more than one rule file.
 
-| Subject | Rule File |
+| Subject | Rule file |
 | --- | --- |
 | Test framework features that may already do the work | [`rules/finding-features.md`](rules/finding-features.md) |
 | File layout, test names, and groups | [`rules/naming.md`](rules/naming.md) |
